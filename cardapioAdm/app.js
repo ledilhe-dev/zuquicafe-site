@@ -1,7 +1,7 @@
 ﻿import QRCode from 'https://esm.sh/qrcode@1.5.4';
 import JSZip from 'https://esm.sh/jszip@3.10.1';
 const cfg=window.ZUQUI_CARDAPIO_CONFIG||{};
-const CONNECTOR_VERSION='2.0.52';
+const CONNECTOR_VERSION='2.0.53';
 let token=localStorage.getItem('zuqui_admin_token')||'',refreshToken=localStorage.getItem('zuqui_admin_refresh')||'',state={},tab='products',filters={contains:'',group:'',groupId:'',onlyActiveGroups:false,onlyActive:false},selectedProducts=new Set(),filterTimer;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.addEventListener('click',e=>{const button=e.target.closest('[data-category-editorial]');if(!button)return;e.preventDefault();e.stopImmediatePropagation();openCategoryEditor(button.dataset.categoryEditorial)},true);
@@ -191,5 +191,6 @@ async function renderServiceRequests(){
   document.querySelectorAll('[data-resolve-service]').forEach(button=>button.onclick=async()=>{button.disabled=true;await api('admin_service_requests',{resolve_id:button.dataset.resolveService});await renderServiceRequests()});
   const tabButton=document.querySelector('[data-tab="service"]');if(tabButton&&open.length)tabButton.textContent=`Atendimentos (${open.length})`;
 }
+
 
 
